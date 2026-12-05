@@ -32,12 +32,12 @@ async function request(path, token, options = {}) {
 }
 
 export async function fetchTasks(token) {
-  const data = await request('/tasks', token);
+  const data = await request('/api/tasks', token);
   return data.map(normalize);
 }
 
 export async function createTask(token, task) {
-  const data = await request('/tasks', token, {
+  const data = await request('/api/tasks', token, {
     method: 'POST',
     body: JSON.stringify({ ...task, priority: task.priority.label }),
   });
@@ -45,7 +45,7 @@ export async function createTask(token, task) {
 }
 
 export async function updateTask(token, id, changes) {
-  const data = await request(`/tasks/${id}`, token, {
+  const data = await request(`/api/tasks/${id}`, token, {
     method: 'PATCH',
     body: JSON.stringify(changes),
   });
@@ -53,5 +53,5 @@ export async function updateTask(token, id, changes) {
 }
 
 export async function deleteTask(token, id) {
-  await request(`/tasks/${id}`, token, { method: 'DELETE' });
+  await request(`/api/tasks/${id}`, token, { method: 'DELETE' });
 }

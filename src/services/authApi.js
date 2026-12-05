@@ -1,4 +1,4 @@
-// this is authapi.js 
+// this is authapi.js
 const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL;
 const apiBaseUrl = configuredApiUrl ? configuredApiUrl.replace(/\/+$/, '') : '';
 
@@ -27,9 +27,9 @@ async function post(path, payload) {
 }
 
 export function registerUser({ fullName, email, password }) {
-  return post('/auth/register', { fullName, email, password });
+  return post('/api/auth/register', { fullName, email, password });
 }
 
 export function loginUser({ email, password }) {
-  return post('/auth/login', { email, password });
+  return post('/api/auth/login', { email, password });
 }

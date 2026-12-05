@@ -20,12 +20,12 @@ async function request(path, token, options = {}) {
 }
 
 export function fetchProfile(token) {
-  return request('/profile', token);
+  return request('/api/profile', token);
 }
 
 // kind is 'avatar' (profile picture) or 'cover' (background rectangle)
 export function saveProfileImage(token, kind, dataUri) {
-  return request('/profile', token, {
+  return request('/api/profile', token, {
     method: 'PUT',
     body: JSON.stringify({ [kind]: dataUri }),
   });
